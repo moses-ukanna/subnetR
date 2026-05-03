@@ -1,0 +1,20 @@
+{
+  "name": "SubnetR",
+  "short_name": "SubnetR",
+  "description": "Infinite subnetting practice — right in your browser. By WiredHash.",
+  "start_url": "/SubnetR/",
+  "display": "standalone",
+  "background_color": "#0b0d11",
+  "theme_color": "#5e5aff",
+  "orientation": "portrait-primary",
+  "categories": ["education", "utilities"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

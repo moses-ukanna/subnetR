@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubnetR — By WiredHash</title>
+  <meta name="description" content="Infinite subnetting practice with difficulty levels and leaderboards. By WiredHash.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+  <!-- ═══════ LANDING SCREEN ═══════ -->
+  <div id="screen-landing" class="screen">
+    <div class="landing">
+      <img src="assets/logo.svg" alt="SubnetR" class="landing__logo">
+      <h1 class="landing__title">SubnetR</h1>
+      <p class="landing__sub">By WiredHash</p>
+
+      <div class="landing__form">
+        <label class="form-label" for="player-name">Your Name</label>
+        <input type="text" id="player-name" class="form-input" placeholder="Enter your name..." maxlength="20" autocomplete="off">
+
+        <label class="form-label">Difficulty</label>
+        <div class="diff-group" id="diff-group">
+          <button class="diff-btn" data-diff="easy">
+            <span class="diff-icon">🟢</span>
+            <span class="diff-label">Easy</span>
+            <span class="diff-desc">Single-step basics</span>
+          </button>
+          <button class="diff-btn diff-btn--active" data-diff="medium">
+            <span class="diff-icon">🟡</span>
+            <span class="diff-label">Medium</span>
+            <span class="diff-desc">Multi-step problems</span>
+          </button>
+          <button class="diff-btn" data-diff="hard">
+            <span class="diff-icon">🔴</span>
+            <span class="diff-label">Hard</span>
+            <span class="diff-desc">VLSM &amp; scenarios</span>
+          </button>
+        </div>
+
+        <button class="btn-primary" id="btn-start">Start Training</button>
+        <button class="btn-ghost" id="btn-leaderboard">🏆 Leaderboard</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════ QUIZ SCREEN ═══════ -->
+  <div id="screen-quiz" class="screen hidden">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand" id="btn-home" style="cursor:pointer;">
+        <img src="assets/logo.svg" alt="SubnetR" class="brand__icon">
+        <div>
+          <div class="brand__name">SubnetR</div>
+          <div class="brand__sub" id="quiz-player-info"></div>
+        </div>
+      </div>
+      <div class="header__actions">
+        <button class="btn-small" id="btn-save-quit">Save &amp; Quit</button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__value" id="stat-answered">0</span>
+        <span class="stat__label">answered</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat__value stat__value--accuracy" id="stat-accuracy">0%</span>
+        <span class="stat__label">accuracy</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat__value stat__value--correct" id="stat-correct">0</span>
+        <span class="stat__label">correct</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat__value stat__value--incorrect" id="stat-incorrect">0</span>
+        <span class="stat__label">incorrect</span>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="card" id="card">
+      <div class="nav-row">
+        <div class="badge-area" id="badge-area"></div>
+        <div class="nav-buttons" id="nav-buttons"></div>
+      </div>
+      <h2 class="question-text" id="question-text"></h2>
+      <div class="options-list" id="options-list"></div>
+      <div class="explain-box hidden" id="explain-box">
+        <div class="explain-verdict" id="explain-verdict"></div>
+        <div class="explain-text" id="explain-text"></div>
+      </div>
+      <button class="btn-primary" id="action-btn">Submit Answer</button>
+    </div>
+  </div>
+
+
+  <!-- ═══════ LEADERBOARD SCREEN ═══════ -->
+  <div id="screen-leaderboard" class="screen hidden">
+    <div class="lb-container">
+      <button class="btn-back" id="btn-lb-back">← Back</button>
+      <h1 class="lb-title">🏆 Leaderboard</h1>
+
+      <div class="lb-tabs" id="lb-tabs">
+        <button class="lb-tab lb-tab--active" data-diff="easy">🟢 Easy</button>
+        <button class="lb-tab" data-diff="medium">🟡 Medium</button>
+        <button class="lb-tab" data-diff="hard">🔴 Hard</button>
+      </div>
+
+      <div class="lb-table-wrap">
+        <table class="lb-table" id="lb-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+        <div class="lb-empty hidden" id="lb-empty">No scores yet. Be the first!</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Scripts -->
+  <script src="js/math.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/generators.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5e5aff"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="128" y1="128" x2="384" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="96" fill="url(#glow)"/>
+
+  <!-- Network nodes -->
+  <circle cx="256" cy="100" r="16" fill="white" opacity="0.2"/>
+  <circle cx="100" cy="340" r="16" fill="white" opacity="0.2"/>
+  <circle cx="412" cy="340" r="16" fill="white" opacity="0.2"/>
+  <line x1="256" y1="116" x2="116" y2="326" stroke="white" stroke-width="2" opacity="0.12" stroke-linecap="round"/>
+  <line x1="256" y1="116" x2="396" y2="326" stroke="white" stroke-width="2" opacity="0.12" stroke-linecap="round"/>
+  <line x1="116" y1="340" x2="396" y2="340" stroke="white" stroke-width="2" opacity="0.12" stroke-linecap="round"/>
+
+  <!-- S -->
+  <text x="175" y="315" font-family="'Courier New',monospace" font-size="220" font-weight="900" fill="white" text-anchor="middle" dominant-baseline="central">S</text>
+
+  <!-- / -->
+  <text x="272" y="305" font-family="'Courier New',monospace" font-size="160" font-weight="400" fill="white" opacity="0.45" text-anchor="middle" dominant-baseline="central">/</text>
+
+  <!-- R -->
+  <text x="365" y="315" font-family="'Courier New',monospace" font-size="220" font-weight="900" fill="white" text-anchor="middle" dominant-baseline="central">R</text>
+
+  <!-- Binary -->
+  <text x="70" y="465" font-family="monospace" font-size="22" fill="white" opacity="0.08" letter-spacing="2">10101100.00010000</text>
+  <text x="100" y="72" font-family="monospace" font-size="22" fill="white" opacity="0.08" letter-spacing="2">11111111.00000000</text>
+</svg>

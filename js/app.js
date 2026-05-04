@@ -5,40 +5,7 @@
 
 var Store = {
 
-  LEADERBOARD_KEY: "subnetr_leaderboard",
   PLAYER_KEY: "subnetr_player",
-
-  getLeaderboard: function() {
-    try {
-      var data = localStorage.getItem(this.LEADERBOARD_KEY);
-      return data ? JSON.parse(data) : [];
-    } catch(e) { return []; }
-  },
-
-  saveEntry: function(entry) {
-    var lb = this.getLeaderboard();
-    lb.push(entry);
-    // Sort by score descending, then accuracy descending
-    lb.sort(function(a, b) {
-      if (b.score !== a.score) return b.score - a.score;
-      return b.accuracy - a.accuracy;
-    });
-    // Keep top 50 per difficulty
-    var counts = {};
-    var filtered = [];
-    for (var i = 0; i < lb.length; i++) {
-      var d = lb[i].difficulty;
-      counts[d] = (counts[d] || 0) + 1;
-      if (counts[d] <= 50) filtered.push(lb[i]);
-    }
-    try {
-      localStorage.setItem(this.LEADERBOARD_KEY, JSON.stringify(filtered));
-    } catch(e) {}
-  },
-
-  getByDifficulty: function(diff) {
-    return this.getLeaderboard().filter(function(e) { return e.difficulty === diff; }).slice(0, 10);
-  },
 
   getLastPlayer: function() {
     try { return localStorage.getItem(this.PLAYER_KEY) || ""; }
@@ -64,7 +31,6 @@ var App = {
   wrong: 0,
   history: [],
   viewPast: null,
-  lbDifficulty: "easy",
 
   get total()    { return this.score + this.wrong; },
   get accuracy() { return this.total > 0 ? Math.round((this.score / this.total) * 100) : 0; },
@@ -78,7 +44,6 @@ var App = {
   start: function() {
     UI.init();
     this.bindLanding();
-    this.bindLeaderboard();
     this.bindQuiz();
 
     // Restore last player name
@@ -93,13 +58,16 @@ var App = {
   bindLanding: function() {
     var self = this;
 
-    // Difficulty buttons
+    // Difficulty buttons — store chosen difficulty directly in App.difficulty on click
     var diffBtns = document.querySelectorAll(".diff-btn");
     for (var i = 0; i < diffBtns.length; i++) {
       (function(btn) {
         btn.addEventListener("click", function() {
-          for (var j = 0; j < diffBtns.length; j++) diffBtns[j].classList.remove("diff-btn--active");
+          for (var j = 0; j < diffBtns.length; j++) {
+            diffBtns[j].classList.remove("diff-btn--active");
+          }
           btn.classList.add("diff-btn--active");
+          self.difficulty = btn.getAttribute("data-diff");
         });
       })(diffBtns[i]);
     }
@@ -116,7 +84,9 @@ var App = {
         return;
       }
       self.playerName = name;
-      self.difficulty = UI.getSelectedDifficulty();
+      // Always read difficulty from whichever button is active right now
+      var activeBtn = document.querySelector(".diff-btn--active");
+      self.difficulty = activeBtn ? activeBtn.getAttribute("data-diff") : "medium";
       Store.setLastPlayer(name);
       self.startQuiz();
     });
@@ -124,11 +94,6 @@ var App = {
     // Enter key to start
     document.getElementById("player-name").addEventListener("keydown", function(e) {
       if (e.key === "Enter") document.getElementById("btn-start").click();
-    });
-
-    // Leaderboard button
-    document.getElementById("btn-leaderboard").addEventListener("click", function() {
-      self.showLeaderboard();
     });
   },
 
@@ -160,16 +125,7 @@ var App = {
   },
 
   saveAndQuit: function() {
-    if (this.total > 0) {
-      Store.saveEntry({
-        name: this.playerName,
-        difficulty: this.difficulty,
-        score: this.score,
-        wrong: this.wrong,
-        accuracy: this.accuracy,
-        date: new Date().toLocaleDateString(),
-      });
-    }
+    Store.setLastPlayer(this.playerName);
     UI.showScreen("landing");
   },
 
@@ -234,7 +190,7 @@ var App = {
       function() { self.goBack(); },
       function() { self.goForward(); }
     );
-    UI.renderQuestion(dq.q);
+    UI.renderQuestion(dq.q, dq.category, this.total + 1);
     UI.renderOptions(dq.options, {
       revealed: revealed,
       selected: this.isPast ? null : this.selected,
@@ -254,46 +210,7 @@ var App = {
     }
   },
 
-  /* ─── Leaderboard ─── */
-
-  showLeaderboard: function() {
-    this.lbDifficulty = "easy";
-    UI.showScreen("leaderboard");
-    this.renderLeaderboard();
-    this.bindLeaderboardTabs();
-  },
-
-  bindLeaderboard: function() {
-    var self = this;
-    document.getElementById("btn-lb-back").addEventListener("click", function() {
-      UI.showScreen("landing");
-    });
-  },
-
-  bindLeaderboardTabs: function() {
-    var self = this;
-    var tabs = document.querySelectorAll(".lb-tab");
-    for (var i = 0; i < tabs.length; i++) {
-      (function(tab) {
-        // Remove old listeners by cloning
-        var newTab = tab.cloneNode(true);
-        tab.parentNode.replaceChild(newTab, tab);
-        newTab.addEventListener("click", function() {
-          var allTabs = document.querySelectorAll(".lb-tab");
-          for (var j = 0; j < allTabs.length; j++) allTabs[j].classList.remove("lb-tab--active");
-          newTab.classList.add("lb-tab--active");
-          self.lbDifficulty = newTab.getAttribute("data-diff");
-          self.renderLeaderboard();
-        });
-      })(tabs[i]);
-    }
-  },
-
-  renderLeaderboard: function() {
-    var entries = Store.getByDifficulty(this.lbDifficulty);
-    UI.renderLeaderboard(entries);
-  },
-};
+}; /* ── end App ── */
 
 
 /* ─── Boot ─── */

@@ -12,17 +12,17 @@ var UI = {
     "Network Address":"#ffa348","Broadcast Address":"#f06060","Host Range":"#47c8ff",
     "Wildcard Masks":"#c47aff","Subnetting":"#5e5aff","Subnet Membership":"#ff6b9d",
     "Binary Math":"#ffd43b","Fundamentals":"#22c997","Design":"#47c8ff",
+    "VLSM":"#ff6b9d","Supernetting":"#ffa348","Troubleshooting":"#f06060",
   },
 
   init: function() {
     var ids = [
-      "screen-landing","screen-quiz","screen-leaderboard",
-      "player-name","diff-group","btn-start","btn-leaderboard",
+      "screen-landing","screen-quiz",
+      "player-name","diff-group","btn-start",
       "quiz-player-info","btn-home","btn-save-quit",
       "stat-answered","stat-accuracy","stat-correct","stat-incorrect",
-      "badge-area","nav-buttons","question-text","options-list",
-      "explain-box","explain-verdict","explain-text","action-btn","card",
-      "lb-tabs","lb-body","lb-empty","btn-lb-back","lb-table"
+      "badge-area","nav-buttons","phase-label","question-text","options-list",
+      "explain-box","explain-verdict","explain-text","action-btn","card"
     ];
     for (var i = 0; i < ids.length; i++) {
       this.els[ids[i]] = document.getElementById(ids[i]);
@@ -34,7 +34,6 @@ var UI = {
   showScreen: function(name) {
     this.els["screen-landing"].classList.add("hidden");
     this.els["screen-quiz"].classList.add("hidden");
-    this.els["screen-leaderboard"].classList.add("hidden");
     this.els["screen-" + name].classList.remove("hidden");
     window.scrollTo(0, 0);
   },
@@ -133,8 +132,10 @@ var UI = {
 
   /* ─── Question & Options ─── */
 
-  renderQuestion: function(text) {
+  renderQuestion: function(text, category, questionNumber) {
     this.els["question-text"].textContent = text;
+    var label = category ? "Q" + questionNumber + "  ·  " + category : "Question " + questionNumber;
+    this.els["phase-label"].textContent = label;
   },
 
   renderOptions: function(options, state) {
@@ -189,8 +190,8 @@ var UI = {
     if (!show) { box.classList.add("hidden"); return; }
     box.classList.remove("hidden");
     box.className = "explain-box " + (isCorrect ? "explain-box--correct" : "explain-box--wrong");
-    this.els["explain-verdict"].textContent = isCorrect ? "✓ Correct!" : "✗ Incorrect";
-    this.els["explain-verdict"].style.color = isCorrect ? "var(--green)" : "var(--red)";
+    this.els["explain-verdict"].textContent = isCorrect ? "✓  Correct" : "✗  Incorrect";
+    this.els["explain-verdict"].style.color = isCorrect ? "var(--accent)" : "var(--red)";
     this.els["explain-text"].textContent = text;
   },
 
@@ -224,52 +225,4 @@ var UI = {
     }, 150);
   },
 
-  /* ─── Leaderboard ─── */
-
-  renderLeaderboard: function(entries) {
-    var body = this.els["lb-body"];
-    var empty = this.els["lb-empty"];
-    var table = this.els["lb-table"];
-    body.innerHTML = "";
-
-    if (!entries || entries.length === 0) {
-      table.classList.add("hidden");
-      empty.classList.remove("hidden");
-      return;
-    }
-    table.classList.remove("hidden");
-    empty.classList.add("hidden");
-
-    for (var i = 0; i < entries.length; i++) {
-      var e = entries[i];
-      var tr = document.createElement("tr");
-
-      var rankTd = document.createElement("td");
-      rankTd.className = "lb-rank" + (i === 0 ? " lb-rank--gold" : i === 1 ? " lb-rank--silver" : i === 2 ? " lb-rank--bronze" : "");
-      rankTd.textContent = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : (i + 1);
-      tr.appendChild(rankTd);
-
-      var nameTd = document.createElement("td");
-      nameTd.className = "lb-name";
-      nameTd.textContent = e.name;
-      tr.appendChild(nameTd);
-
-      var scoreTd = document.createElement("td");
-      scoreTd.className = "lb-score";
-      scoreTd.textContent = e.score;
-      tr.appendChild(scoreTd);
-
-      var accTd = document.createElement("td");
-      accTd.className = "lb-acc";
-      accTd.textContent = e.accuracy + "%";
-      tr.appendChild(accTd);
-
-      var dateTd = document.createElement("td");
-      dateTd.className = "lb-date";
-      dateTd.textContent = e.date;
-      tr.appendChild(dateTd);
-
-      body.appendChild(tr);
-    }
-  },
 };
